@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side Projects · Qilin Zhang</title>
+  <meta name="description" content="Side projects by Qilin (Kaelyn) Zhang, Ph.D. candidate in economics at the University of Florida: applied machine learning and computer vision.">
+  <link rel="canonical" href="https://qilinzhang97.github.io/side-projects.html">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <span class="brand">Qilin Zhang</span>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="side-projects.html" aria-current="page">Side Projects</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="files/CV.pdf" target="_blank" rel="noopener">CV</a></li>
+        <li><a href="personal.html">Personal</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Side Projects</h1>
+
+    <article class="paper" id="makeup">
+      <h3><a href="files/Makeup_Business_Cycles.pdf">Lipstick, Layoffs, and Looks: Measuring Makeup with Computer Vision</a> <span class="level">· with <a href="https://yuchenzhu122.github.io/">Yuchen Zhu</a></span></h3>
+      <p class="meta"><a href="files/Makeup_Business_Cycles.pdf">Report (PDF)</a> · <a href="https://github.com/yuchenzhu122/makeup-business-cycle">Code (GitHub)</a></p>
+      <p class="tags"><span class="tag">Computer Vision</span><span class="tag">Double ML</span><span class="tag">Random Forest</span><span class="tag">Gradient Boosting</span><span class="tag">Out-of-Sample Forecasting</span><span class="tag tool">Python</span><span class="tag tool">MediaPipe</span></p>
+      <p>
+        Does the makeup on fashion magazine covers change when the economy
+        turns? We built a computer-vision pipeline that measures lip,
+        eyeshadow and blush colour, relative to each model’s own skin, on 494
+        US <em>Vogue</em> covers from 1976 to 2026. In months when unemployment
+        rises, cover makeup is noticeably less colourful, most clearly for
+        eyeshadow and also for lips. Overall makeup intensity does not change:
+        the shift is less colour, not less makeup. The eyeshadow result holds
+        in double machine learning (Lasso, random forest, boosting) with
+        controls for photographer, editor era, cover star, fashion trends and
+        macro conditions. One puzzle remains: the effect appears in the same
+        month as the rise in unemployment, although covers are shot weeks to
+        months ahead. Out of sample, economic data do not forecast cover
+        colour, so covers move with the economy rather than ahead of it.
+      </p>
+      <div class="figpair">
+        <figure>
+          <img src="images/makeup_change_face.png" alt="Face diagram: in recessions eyeshadow colour falls 0.30 SD, lip saturation 0.20 SD and blush colour 0.16 SD relative to booms" loading="lazy">
+          <figcaption>What changes in a recession vs a boom: eyeshadow −0.30 SD, lips −0.20 SD, blush −0.16 SD.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/makeup_cycle_series.png" alt="Yearly makeup colour index and unemployment rise, 1976–2026: colour dips in 1990–92, 2008–10 and 2020" loading="lazy">
+          <figcaption>Makeup colour (red) dips with unemployment (blue, inverted) in 1990–92, 2008–10 and 2020.</figcaption>
+        </figure>
+      </div>
+      <dl class="facts pipeline">
+        <dt>Measure</dt><dd>Face landmarks (MediaPipe) → lip, eyelid and cheek regions → colour relative to the face’s own skin in CIELAB.</dd>
+        <dt>Estimate</dt><dd>Double ML with Lasso, random forest and boosting; eyeshadow effect −0.11 to −0.17 SD across learners and control sets.</dd>
+        <dt>Forecast</dt><dd>Expanding-window forecasts against AR benchmarks with Diebold–Mariano tests; no out-of-sample gain from economic data.</dd>
+      </dl>
+      <p class="meta">Preliminary results. Cover images are not shown or shared.</p>
+    </article>
+
+  </div>
+</main>
+
+<dialog class="zoom" id="zoom"><img alt=""></dialog>
+<script>
+  (function () {
+    var d = document.getElementById('zoom'), z = d.querySelector('img');
+    document.querySelectorAll('.figpair img').forEach(function (i) {
+      i.addEventListener('click', function () { z.src = i.src; z.alt = i.alt; d.showModal(); });
+    });
+    d.addEventListener('click', function () { d.close(); });
+  })();
+</script>
+
+<footer>
+  <div class="wrap">Qilin Zhang · Department of Economics, University of Florida · <a href="mailto:qilin.zhang@ufl.edu">qilin.zhang@ufl.edu</a></div>
+</footer>
+
+</body>
+</html>
