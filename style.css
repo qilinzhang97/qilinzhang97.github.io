@@ -227,3 +227,13 @@ ul.list.course ul.evals li { display: block; padding: 2px 0; border: 0; }
 ul.evals .score { font-family: var(--sans); font-size: 13.5px; color: var(--text); margin-left: 6px; white-space: nowrap; }
 ul.quotes { list-style: none; padding: 0; margin: 0; }
 ul.list.course ul.quotes li { display: block; font-style: italic; color: var(--muted); border: 0; border-left: 2px solid var(--rule); padding: 2px 0 2px 14px; margin: 0 0 12px; }
+
+/* research: project with two figures side by side and a short ML pipeline */
+.figpair { display: grid; grid-template-columns: 1.36fr 1.89fr; gap: 20px; margin: 18px 0 8px; align-items: start; }
+.figpair figure { margin: 0; max-width: none; }
+.figpair img { cursor: zoom-in; }
+dl.facts.pipeline { grid-template-columns: 90px 1fr; gap: 6px 20px; margin: 14px 0 12px; }
+@media (max-width: 760px) { .figpair { grid-template-columns: 1fr; } }
+dialog.zoom { border: 0; padding: 0; max-width: 95vw; background: transparent; }
+dialog.zoom::backdrop { background: rgba(0, 0, 0, .75); }
+dialog.zoom img { max-width: 95vw; max-height: 90vh; display: block; background: #fff; border-radius: 3px; }
