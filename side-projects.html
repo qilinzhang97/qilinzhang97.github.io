@@ -34,6 +34,42 @@
 
     <h1>Side Projects</h1>
 
+    <article class="paper" id="genai">
+      <h3><a href="https://github.com/Qiushi-Hua/genai-exposure-firms">Fewer Hires, No Layoffs: U.S. Public Firms Exposed to Generative AI after ChatGPT</a> <span class="level">· with <a href="https://yuchenzhu122.github.io/">Yuchen Zhu</a> and <a href="https://qiushi-hua.github.io/">Qiushi Hua</a></span></h3>
+      <p class="meta"><a href="https://github.com/Qiushi-Hua/genai-exposure-firms">Code and results (GitHub)</a></p>
+      <p class="tags"><span class="tag">Generative AI</span><span class="tag">Event Study</span><span class="tag">Double ML</span><span class="tag">Causal Forest</span><span class="tag">Synthetic DiD</span><span class="tag">LLM Text Analysis</span><span class="tag tool">Python</span><span class="tag tool">R</span></p>
+      <p>
+        Did firms whose work is more exposed to generative AI cut jobs after
+        ChatGPT? We follow about 2,600 US public firms from 2014 to 2025,
+        using only public data. More exposed firms did not file more
+        mass-layoff notices or announce more restructuring. They did ask for
+        fewer new workers: in H-1B applications, our measure of hiring,
+        requested new positions fell about 4% per standard deviation of
+        exposure in 2023–25, and the gap widens each year. The drop is in
+        junior and mid-level positions, not senior ones. Green-card
+        sponsorship of current employees did not change, so the adjustment
+        shows up in hiring rather than in retention. Revenue also fell below
+        its earlier trend, but that result does not hold across methods, so we
+        treat it as suggestive only.
+      </p>
+      <div class="figpair">
+        <figure>
+          <img src="images/genai_h1b_event_study.png" alt="Event study of new H-1B positions by year: estimates between 0 and −3% before ChatGPT, then falling from about −4% in 2023 to −7% in 2026" loading="lazy">
+          <figcaption>New H-1B positions per SD of AI exposure, relative to 2022 (January–August of each year, 90% CI).</figcaption>
+        </figure>
+        <figure>
+          <img src="images/genai_estimates.png" alt="Estimates across ten designs: the effect on new H-1B positions is negative in all of them; the effect on revenue is near zero in most" loading="lazy">
+          <figcaption>The hiring drop is negative in every design, though not always significant; the revenue drop is not robust.</figcaption>
+        </figure>
+      </div>
+      <dl class="facts pipeline">
+        <dt>Data</dt><dd>SEC filings (XBRL, 10-K, 8-K), state WARN layoff notices, and Department of Labor H-1B and green-card (PERM) records, linked to published firm-level AI exposure scores.</dd>
+        <dt>Estimate</dt><dd>Event studies with firm and industry-by-year fixed effects, checked with double ML, causal forest, synthetic DiD and matching; tests are written down before they are run.</dd>
+        <dt>Read</dt><dd>A local language model reads the AI passages of 15,230 10-Ks. Mentions of AI rose from 24% of filings in 2022 to 77% in 2025, but what firms say about AI is a weak signal of what they do.</dd>
+      </dl>
+      <p class="meta">Preliminary results; work in progress.</p>
+    </article>
+
     <article class="paper" id="makeup">
       <h3><a href="files/Makeup_Business_Cycles.pdf">Lipstick, Layoffs, and Looks: Measuring Makeup with Computer Vision</a> <span class="level">· with <a href="https://yuchenzhu122.github.io/">Yuchen Zhu</a> and <a href="https://qiushi-hua.github.io/">Qiushi Hua</a></span></h3>
       <p class="meta"><a href="files/Makeup_Business_Cycles.pdf">Report (PDF)</a> · <a href="https://github.com/yuchenzhu122/makeup-business-cycle">Code (GitHub)</a></p>
